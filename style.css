@@ -1,0 +1,54 @@
+:root { --u: calc(100vw / 1920); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #850000; color: #C4C0BA; font-family: "Press Start 2P", monospace; font-weight: 400; }
+h1, h2 { font-weight: 400; }
+ul { list-style: none; }
+main { position: relative; height: max(100vh, calc(1080 * var(--u))); overflow: hidden; }
+section, nav, aside, .line { position: absolute; }
+
+.app { left: calc(14 * var(--u)); top: calc(14 * var(--u)); width: calc(196 * var(--u)); }
+.app h2 { font-size: calc(20 * var(--u)); padding-left: calc(4 * var(--u)); }
+#stable { font-size: calc(16 * var(--u)); margin-top: calc(14 * var(--u)); line-height: 1.5; overflow-wrap: anywhere; }
+
+.versions { left: calc(222 * var(--u)); top: calc(14 * var(--u)); width: calc(318 * var(--u)); bottom: 0; }
+.versions h2 { font-size: calc(24 * var(--u)); line-height: 1.45; padding-left: calc(24 * var(--u)); }
+#list { position: absolute; top: calc(164 * var(--u)); bottom: 0; width: 100%; overflow-y: auto; font-size: calc(16 * var(--u)); line-height: 1.5; }
+#list li { margin-bottom: calc(30 * var(--u)); }
+#list button { display: flex; width: 100%; background: none; border: 0; color: inherit; font: inherit; line-height: inherit; text-align: left; cursor: pointer; }
+#list button span:first-child { flex: 0 0 1em; }
+#list button:focus-visible, a:focus-visible { outline: 2px dotted; }
+
+.notes { left: calc(570 * var(--u)); top: calc(30 * var(--u)); width: calc(615 * var(--u)); bottom: 0; }
+.notes h1 { font-size: calc(36 * var(--u)); text-align: center; }
+#notes { position: absolute; top: calc(92 * var(--u)); bottom: 0; width: 100%; overflow: auto; font-size: calc(18 * var(--u)); line-height: 1.8; overflow-wrap: anywhere; }
+#notes > * { margin-bottom: 1em; }
+#notes ul, #notes ol { list-style-position: inside; }
+#notes ul { list-style-type: square; }
+#notes img { max-width: 100%; }
+#notes pre { white-space: pre-wrap; }
+a { color: inherit; }
+
+.side { left: calc(1208 * var(--u)); top: calc(184 * var(--u)); width: calc(620 * var(--u)); bottom: 0; overflow-y: auto; }
+.icon { width: 100%; height: calc(608 * var(--u)); border: calc(53 * var(--u)) solid #600000; border-radius: calc(28 * var(--u)); }
+.icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
+#files { font-size: calc(18 * var(--u)); line-height: 1.8; margin-top: calc(40 * var(--u)); overflow-wrap: anywhere; }
+
+/* dashed separators are real text characters */
+.line { overflow: hidden; line-height: 1; user-select: none; }
+.h { left: calc(12 * var(--u)); right: 0; top: calc(75 * var(--u)); font-size: calc(34 * var(--u)); white-space: nowrap; }
+.v { top: 0; bottom: 0; width: 1em; font-size: calc(46 * var(--u)); line-height: calc(49 * var(--u)); white-space: pre; text-align: center; }
+.v1 { left: calc(212 * var(--u) - .5em); }
+.v2 { left: calc(545 * var(--u) - .5em); }
+.v3 { left: calc(1203 * var(--u) - .5em); }
+
+/* narrow screens: same parts and order, stacked */
+@media (max-width: 900px) {
+  :root { --u: 1px; }
+  main { height: auto; padding: 16px; overflow: visible; }
+  section, nav, aside, #list, #notes { position: static; width: auto; }
+  section, nav, aside { margin-bottom: 40px; }
+  .versions h2 { padding: 0; }
+  #list, #notes { margin-top: 24px; }
+  .icon { max-width: 420px; height: auto; aspect-ratio: 620 / 608; border-width: 32px; }
+  .line { display: none; }
+}
